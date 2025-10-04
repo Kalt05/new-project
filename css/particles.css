@@ -1,0 +1,15 @@
+/* Estilos para el contenedor de partículas */
+#particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    z-index: 1;
+}
+
+/* Asegurar que el contenido esté sobre las partículas */
+.hero-content,
+.hero-stats {
+    position: relative;
+    z-index: 2;
+}

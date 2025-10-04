@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservaciones de Pasajes - Yutong</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/particles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-container">
+                <div class="logo">
+                    <img src="assets/yutong-logo.png" alt="Yutong Logo">
+                    <span>Yutong Reservas</span>
+                </div>
+                <nav class="nav-menu">
+                    <a href="#viajes">Viajes</a>
+                    <a href="#reservar">Reservar</a>
+                    <a href="#contacto">Contacto</a>
+                    <a href="admin-panel.php" class="admin-link">Admin</a>
+                </nav>
+                <div class="user-actions">
+                    <button class="icon-btn" id="search-btn">
+                        <i data-lucide="search"></i>
+                    </button>
+                    <button class="icon-btn" id="user-btn">
+                        <i data-lucide="user"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div id="particles-js"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="typewriter-text">Reserva tu viaje con WTSA </span>
+                </h1>
+                <p class="hero-subtitle">Viaja con comodidad y seguridad a través de Cuba</p>
+                <button class="cta-btn" id="viajes-btn">Ver Viajes Disponibles</button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" data-count="1500">0</span>
+                    <span class="stat-label">Viajes Realizados</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="98">0</span>
+                    <span class="stat-label">% Satisfacción</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" data-count="12">0</span>
+                    <span class="stat-label">Provincias</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Viajes -->
+    <section id="viajes" class="trips-section">
+        <div class="container">
+            <h2 class="section-title">Viajes Disponibles</h2>
+            
+            <!-- Filtros -->
+            <div class="filters-container">
+                <div class="filter-group">
+                    <label for="fecha-filter">Fecha:</label>
+                    <input type="date" id="fecha-filter" class="filter-input">
+                </div>
+                <div class="filter-group">
+                    <label for="provincia-filter">Provincia:</label>
+                    <select id="provincia-filter" class="filter-input">
+                        <option value="">Todas</option>
+                        <option value="Habana">Habana</option>
+                        <option value="Ciego de Avila">Ciego de Avila</option>
+                        <option value="Provincias Orientales">Provincias Orientales</option>
+                    </select>
+                </div>
+                <button id="clear-filters" class="filter-btn">Limpiar Filtros</button>
+            </div>
+
+            <!-- Tabla de Viajes -->
+            <div class="trips-table-container">
+                <table class="trips-table">
+                    <thead>
+                        <tr>
+                            <th>Fecha</th>
+                            <th>Provincia</th>
+                            <th>Asientos Disponibles</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trips-table-body">
+                        <!-- Los viajes se cargan dinámicamente -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Reservación -->
+    <section id="reservar" class="reservation-section">
+        <div class="container">
+            <h2 class="section-title">Hacer Reservación</h2>
+            <div class="reservation-form-container">
+                <form id="reservation-form" class="reservation-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre Completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="ci">Número de CI *</label>
+                        <input type="text" id="ci" name="ci" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="fecha-viaje">Fecha de Viaje *</label>
+                        <input type="date" id="fecha-viaje" name="fecha_viaje" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="provincia">Provincia de Destino *</label>
+                        <select id="provincia" name="provincia" required>
+                            <option value="">Seleccione una provincia</option>
+                            <!-- Las opciones se cargan dinámicamente -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary" id="save-reservation">
+                            <i data-lucide="save"></i>
+                            Guardar en Base de Datos
+                        </button>
+                        <button type="button" class="btn-whatsapp" id="whatsapp-reservation">
+                            <i data-lucide="message-circle"></i>
+                            Reservar por WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>WTSA Reservas</h3>
+                    <p>Tu compañía de confianza para viajes seguros y cómodos por Cuba.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Contacto</h4>
+                    <p>Teléfono: +5359199787</p>
+                    <p>Email: info@yutongreservas.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Yutong Reservas. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal de Confirmación -->
+    <div id="confirmation-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>¡Reservación Exitosa!</h3>
+            <p>Los datos fueron enviados. Esperaremos a que nos contacte para confirmar su reservación.</p>
+            <button class="btn-primary" id="modal-ok">Aceptar</button>
+        </div>
+    </div>
+
+    <script src="js/particles.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/form-validation.js"></script>
+    <script>
+        // Inicializar iconos
+        lucide.createIcons();
+        
+        // Inicializar partículas
+        particlesJS('particles-js', {
+            particles: {
+                number: { value: 80, density: { enable: true, value_area: 800 } },
+                color: { value: "#00ff88" },
+                shape: { type: "circle" },
+                opacity: { value: 0.5, random: true },
+                size: { value: 3, random: true },
+                line_linked: {
+                    enable: true,
+                    distance: 150,
+                    color: "#0099ff",
+                    opacity: 0.4,
+                    width: 1
+                },
+                move: {
+                    enable: true,
+                    speed: 2,
+                    direction: "none",
+                    random: true,
+                    straight: false,
+                    out_mode: "out",
+                    bounce: false
+                }
+            },
+            interactivity: {
+                detect_on: "canvas",
+                events: {
+                    onhover: { enable: true, mode: "repulse" },
+                    onclick: { enable: true, mode: "push" }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
